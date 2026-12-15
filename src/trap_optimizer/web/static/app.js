@@ -189,11 +189,17 @@ function breakdown(n, limit) {
   return n >= limit ? `${Math.floor(n / limit)} × ${limit} + ${n % limit}` : "";
 }
 
-function outRow(kind, item, category, n, limit, slots) {
+function outRow(kind, item, category, n, limit, slots, alts = []) {
   const sub = [breakdown(n, limit), `${slots} slot${slots === 1 ? "" : "s"}`].filter(Boolean).join(" · ");
+  const label = el("div", {},
+    el("div", { class: "name", title: item.name }, item.name));
+  if (alts.length) {
+    label.append(el("div", { class: "alt" },
+      `Same recipe, or craft: ${alts.map((id) => state.trapById[id].name).join(", ")}`));
+  }
   return el("div", { class: "out-row" },
     tile(kind, item, category, 56),
-    el("div", { class: "name" }, item.name),
+    label,
     el("div", {},
       el("div", { class: "qty" }, n.toLocaleString()),
       el("div", { class: "sub" }, sub)));
@@ -225,51 +231,44 @@ const slotsFor = (n, limit) => Math.ceil(n / limit);
 
 function renderPlan(data) {
   const { limits } = state.catalog;
-  const out = $("#output");
+  const pick = (map) => state.catalog.traps.filter((t) => map[t.id] > 0);
+  const rows = (list, map, withAlts) => list.map((t) =>
+    outRow("traps", t, t.category, map[t.id], limits.trap,
+      slotsFor(map[t.id], limits.trap), withAlts ? data.alternatives[t.id] || [] : []));
+
   const nodes = [
     el("div", { class: "stats" },
       stat("Slots now", data.slots_before),
       stat("After", data.slots_after),
       stat("Freed", data.slots_freed, "freed")),
   ];
-
   if (data.slots_freed === 0) {
     nodes.push(el("div", { class: "note" }, "This inventory is already as compact as it gets."));
   }
 
-  const owned = state.catalog.traps.filter((t) => state.values.traps[t.id]);
-  if (owned.length) {
-    nodes.push(stepTitle(1, "Recycle"));
-    for (const t of owned) {
-      const n = state.values.traps[t.id];
-      nodes.push(outRow("traps", t, t.category, n, limits.trap, slotsFor(n, limits.trap)));
-    }
-    const back = Object.entries(data.recycled).filter(([, n]) => n > 0);
-    if (back.length) {
-      nodes.push(el("div", { class: "sub-label" }, "You get back"), chips(back));
-    }
-  }
+  let step = 1;
+  const recycle = pick(data.recycle), craft = pick(data.craft), kept = pick(data.kept);
 
-  const crafts = state.catalog.traps.filter((t) => data.crafts[t.id] > 0);
-  nodes.push(stepTitle(owned.length ? 2 : 1, "Craft"));
-  if (crafts.length) {
-    for (const t of crafts) {
-      const n = data.crafts[t.id];
-      nodes.push(outRow("traps", t, t.category, n, limits.trap, slotsFor(n, limits.trap)));
-    }
-  } else {
-    nodes.push(el("div", { class: "note" }, "Nothing to craft."));
+  if (kept.length) {
+    nodes.push(stepTitle(step++, "Keep"));
+    nodes.push(...rows(kept, data.kept, true));
   }
+  if (recycle.length) {
+    nodes.push(stepTitle(step++, "Recycle"));
+    nodes.push(...rows(recycle, data.recycle, false));
+    const back = Object.entries(data.recycled).filter(([, n]) => n > 0);
+    if (back.length) nodes.push(el("div", { class: "sub-label" }, "You get back"), chips(back));
+  }
+  nodes.push(stepTitle(step++, "Craft"));
+  if (craft.length) nodes.push(...rows(craft, data.craft, true));
+  else nodes.push(el("div", { class: "note" }, "Nothing to craft."));
 
   const left = Object.entries(data.remaining).filter(([, n]) => n > 0);
-  nodes.push(stepTitle(owned.length ? 3 : 2, "Leftover materials"));
-  if (left.length) {
-    nodes.push(chips(left));
-  } else {
-    nodes.push(el("div", { class: "note" }, "Everything gets used."));
-  }
+  nodes.push(stepTitle(step++, "Leftover materials"));
+  nodes.push(left.length ? chips(left)
+    : el("div", { class: "note" }, "Everything gets used."));
 
-  out.replaceChildren(...nodes);
+  $("#output").replaceChildren(...nodes);
 }
 
 /* ---------- init ---------- */
