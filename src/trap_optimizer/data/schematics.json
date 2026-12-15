@@ -1,0 +1,41 @@
+{
+  "limits": { "material": 999, "trap": 200 },
+  "materials": [
+    { "id": "planks", "name": "Planks" },
+    { "id": "rough_ore", "name": "Rough Ore" },
+    { "id": "nuts_n_bolts", "name": "Nuts 'n' Bolts" },
+    { "id": "efficient_mechanical_parts", "name": "Efficient Mechanical Parts" },
+    { "id": "carved_twine", "name": "Carved Twine" },
+    { "id": "oxidized_mineral_powder", "name": "Oxidized Mineral Powder" },
+    { "id": "fibrous_herbs", "name": "Fibrous Herbs" },
+    { "id": "flower_petals", "name": "Flower Petals" },
+    { "id": "bacon", "name": "Bacon" },
+    { "id": "duct_tape", "name": "Duct Tape" },
+    { "id": "quartz_crystal", "name": "Quartz Crystal" },
+    { "id": "batteries", "name": "Batteries" }
+  ],
+  "traps": [
+    { "id": "wall_darts", "name": "Wall Darts", "category": "wall", "materials": { "planks": 7, "efficient_mechanical_parts": 2, "carved_twine": 2 } },
+    { "id": "wall_dynamo", "name": "Wall Dynamo", "category": "wall", "materials": { "nuts_n_bolts": 8, "efficient_mechanical_parts": 3, "batteries": 1 } },
+    { "id": "wall_launcher", "name": "Wall Launcher", "category": "wall", "materials": { "planks": 6, "rough_ore": 4, "oxidized_mineral_powder": 2 } },
+    { "id": "wall_lights", "name": "Wall Lights", "category": "wall", "materials": { "planks": 5, "quartz_crystal": 2, "efficient_mechanical_parts": 2 } },
+    { "id": "wall_spikes", "name": "Wall Spikes", "category": "wall", "materials": { "planks": 3, "duct_tape": 1, "carved_twine": 2 } },
+    { "id": "broadside", "name": "Broadside", "category": "wall", "materials": { "planks": 7, "efficient_mechanical_parts": 2, "oxidized_mineral_powder": 2 } },
+    { "id": "sound_wall", "name": "Sound Wall", "category": "wall", "materials": { "rough_ore": 7, "quartz_crystal": 1, "efficient_mechanical_parts": 3 } },
+
+    { "id": "ceiling_electric_field", "name": "Ceiling Electric Field", "category": "ceiling", "materials": { "nuts_n_bolts": 8, "rough_ore": 3, "batteries": 2, "oxidized_mineral_powder": 2 } },
+    { "id": "ceiling_zapper", "name": "Ceiling Zapper", "category": "ceiling", "materials": { "nuts_n_bolts": 9, "efficient_mechanical_parts": 3, "batteries": 1 } },
+    { "id": "ceiling_gas_trap", "name": "Ceiling Gas Trap", "category": "ceiling", "materials": { "nuts_n_bolts": 7, "fibrous_herbs": 5, "oxidized_mineral_powder": 2, "bacon": 1 } },
+    { "id": "ceiling_drop_trap", "name": "Ceiling Drop Trap", "category": "ceiling", "materials": { "planks": 7, "efficient_mechanical_parts": 2, "carved_twine": 2 } },
+
+    { "id": "floor_launcher", "name": "Floor Launcher", "category": "floor", "materials": { "planks": 6, "rough_ore": 4, "oxidized_mineral_powder": 2 } },
+    { "id": "retractable_floor_spikes", "name": "Retractable Floor Spikes", "category": "floor", "materials": { "nuts_n_bolts": 9, "rough_ore": 2, "efficient_mechanical_parts": 2 } },
+    { "id": "wooden_floor_spikes", "name": "Wooden Floor Spikes", "category": "floor", "materials": { "planks": 5, "duct_tape": 1, "carved_twine": 2 } },
+    { "id": "healing_pad", "name": "Healing Pad", "category": "floor", "materials": { "fibrous_herbs": 2, "flower_petals": 4, "bacon": 1 } },
+    { "id": "anti_air_trap", "name": "Anti-Air Trap", "category": "floor", "materials": { "nuts_n_bolts": 6, "planks": 3, "quartz_crystal": 1 } },
+    { "id": "floor_freeze_trap", "name": "Floor Freeze Trap", "category": "floor", "materials": { "rough_ore": 7, "quartz_crystal": 2, "oxidized_mineral_powder": 2 } },
+    { "id": "cozy_campfire", "name": "Cozy Campfire", "category": "floor", "materials": { "planks": 9, "flower_petals": 2, "carved_twine": 2 } },
+    { "id": "flame_grill_floor_trap", "name": "Flame Grill Floor Trap", "category": "floor", "materials": { "rough_ore": 7, "quartz_crystal": 2, "oxidized_mineral_powder": 2 } },
+    { "id": "tar_pit", "name": "Tar Pit", "category": "floor", "materials": { "rough_ore": 7, "quartz_crystal": 2, "efficient_mechanical_parts": 2 } }
+  ]
+}

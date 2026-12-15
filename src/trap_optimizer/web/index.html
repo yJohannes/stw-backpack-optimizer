@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STW Trap Crafting Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Trap <b>Crafting</b> Optimizer</div>
+    <div class="status">
+      <span class="dot"></span><span id="status-text">Ready</span>
+      <button class="btn" id="reset" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-label="Your inventory">
+      <div class="scroll" id="inputs"></div>
+    </section>
+    <section class="panel" aria-label="Optimal plan" aria-live="polite">
+      <div class="scroll" id="output"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
