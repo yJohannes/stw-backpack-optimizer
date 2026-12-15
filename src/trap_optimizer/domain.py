@@ -62,14 +62,6 @@ class Catalog:
             ],
         }
 
-    def recipe_groups(self) -> list[tuple[str, ...]]:
-        """Trap ids grouped by identical recipe, in catalog order."""
-        groups: dict[frozenset, list[str]] = {}
-        for t in self.traps:
-            key = frozenset((m, n) for m, n in t.materials.items() if n)
-            groups.setdefault(key, []).append(t.id)
-        return [tuple(g) for g in groups.values()]
-
 
 def parse_catalog(data: Mapping[str, Any]) -> Catalog:
     limits = StackLimits(**data.get("limits", {}))

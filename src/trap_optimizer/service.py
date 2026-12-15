@@ -22,12 +22,7 @@ def compute_plan(
     stock: Mapping[str, int],
     owned: Mapping[str, int],
 ) -> dict[str, Any]:
-    """Recycle owned traps, pool with stock, and find the best crafting plan.
-
-    Traps with identical recipes are one decision for the solver. The variant
-    you own most of represents the group, so you never recycle a trap just to
-    craft the same thing again.
-    """
+    """Recycle all owned traps, pool with stock, and find the best crafting plan."""
     _validate(stock, {m.id for m in catalog.materials}, "materials")
     _validate(owned, {t.id for t in catalog.traps}, "traps")
 
@@ -35,34 +30,17 @@ def compute_plan(
     stock_full = {m.id: stock.get(m.id, 0) for m in catalog.materials}
     owned_full = {t.id: owned.get(t.id, 0) for t in catalog.traps}
 
-    groups = catalog.recipe_groups()
-    reps = {g: max(g, key=lambda tid: owned_full[tid]) for g in groups}  # first on ties
-
-    recycled_all = recycled_materials(owned_full, schematics)
+    recycled = recycled_materials(owned_full, schematics)
     plan = optimize_crafting(
-        pooled_materials(stock_full, recycled_all),
-        {rep: schematics[rep] for rep in reps.values()},
-        catalog.limits,
+        pooled_materials(stock_full, recycled), schematics, catalog.limits
     )
-
-    final = {t.id: plan.crafts.get(t.id, 0) for t in catalog.traps}
-    kept = {tid: min(owned_full[tid], final[tid]) for tid in final}
-    recycle = {tid: owned_full[tid] - kept[tid] for tid in final}
-    craft = {tid: final[tid] - kept[tid] for tid in final}
-    recycled = recycled_materials(recycle, schematics)
-
     before = inventory_slots(stock_full, owned_full, catalog.limits)
     after = plan.total_slots
     return {
         "slots_before": before,
         "slots_after": after,
         "slots_freed": before - after,
-        "crafts": final,                      # what you hold at the end
-        "kept": kept,                         # owned traps you do not need to touch
-        "recycle": recycle,                   # net traps to recycle
-        "craft": craft,                       # net traps to craft
         "recycled": {m.id: recycled.get(m.id, 0) for m in catalog.materials},
+        "crafts": dict(plan.crafts),
         "remaining": {m.id: plan.remaining.get(m.id, 0) for m in catalog.materials},
-        "alternatives": {tid: [o for o in g if o != tid]
-                         for g in groups if len(g) > 1 for tid in g},
     }
