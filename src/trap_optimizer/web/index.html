@@ -10,23 +10,39 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">Trap <b>Crafting</b> Optimizer</div>
-    <div class="status">
-      <span class="dot"></span><span id="status-text">Ready</span>
-      <button class="btn" id="reset" type="button">Reset</button>
+  <header class="bar">
+    <div class="brand">STW <b>Trap Optimizer</b></div>
+    <nav class="tabs" id="tabs" aria-label="Saved configurations"></nav>
+    <div class="bar-actions">
+      <button class="btn ghost" id="dup" type="button">Duplicate</button>
+      <button class="btn ghost" id="del" type="button">Delete</button>
+      <button class="btn ghost" id="clear" type="button">Clear</button>
     </div>
   </header>
 
   <main class="layout">
     <section class="panel" aria-label="Your inventory">
-      <div class="scroll" id="inputs"></div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search items…" autocomplete="off" aria-label="Search items">
+        <label class="toggle"><input type="checkbox" id="owned"><span>Owned only</span></label>
+      </div>
+      <div class="scroll">
+        <div id="inputs"></div>
+        <div class="note" id="no-match" hidden>No items match.</div>
+      </div>
     </section>
-    <section class="panel" aria-label="Optimal plan" aria-live="polite">
+
+    <section class="panel" id="plan" aria-label="Optimal plan" aria-live="polite">
+      <div class="toolbar">
+        <div class="panel-title">Plan</div>
+        <span class="status"><span class="dot"></span><span id="status-text">Ready</span></span>
+        <button class="btn" id="copy" type="button" disabled>Copy plan</button>
+      </div>
       <div class="scroll" id="output"></div>
     </section>
   </main>
 
+  <a class="jump" id="jump" href="#plan">Plan ↓</a>
   <script src="/static/app.js"></script>
 </body>
 </html>
