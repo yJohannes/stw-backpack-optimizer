@@ -62,26 +62,46 @@ def test_catalog_rejects_unknown_material():
     ({"planks": 5000}, {}),
     ({"rough_ore": 2500, "quartz_crystal": 900}, {"tar_pit": 37, "sound_wall": 91}),
 ])
-def test_plan_invariants(stock, owned):
+def test_plan_invariants(stock, owned):   # same parametrize as before
     out = compute_plan(CATALOG, stock, owned)
-
-    # never worse than the current inventory (re-crafting what you own is feasible)
     assert out["slots_freed"] >= 0
     assert all(v >= 0 for v in out["remaining"].values())
-
-    # reported slots match the actual quantities
     assert out["slots_after"] == inventory_slots(out["remaining"], out["crafts"], CATALOG.limits)
 
-    # conservation: remaining = stock + recycled - spent on crafts
+    # conservation, using the net recycle/craft the UI shows
     for mat in CATALOG.materials:
-        spent = sum(out["crafts"][t.id] * t.materials.get(mat.id, 0) for t in CATALOG.traps)
+        spent = sum(out["craft"][t.id] * t.materials.get(mat.id, 0) for t in CATALOG.traps)
         assert out["remaining"][mat.id] == stock.get(mat.id, 0) + out["recycled"][mat.id] - spent
 
 
-def test_recycled_amounts_match_schematic_costs():
-    out = compute_plan(CATALOG, {}, {"broadside": 20})
-    assert out["recycled"]["efficient_mechanical_parts"] == 40
-    assert out["recycled"]["oxidized_mineral_powder"] == 40
+def test_split_stacks_are_consolidated():
+    # 999 FL + 600 BS = 5 + 3 slots, plus 3 slots of loose materials = 11.
+    # The loose materials pay for exactly one more Floor Launcher: 1000 + 600 = 8.
+    stock = {"rough_ore": 4, "planks": 6, "oxidized_mineral_powder": 2}
+    out = compute_plan(CATALOG, stock, {"floor_launcher": 999, "broadside": 600})
+    assert out["slots_before"] == 11
+    assert out["slots_after"] <= 8
+
+
+def test_unreachable_consolidation_is_not_invented():
+    # No rough ore outside the launchers, so 1000 + 600 is impossible: stays at 9.
+    out = compute_plan(CATALOG, {}, {"floor_launcher": 999, "broadside": 601})
+    assert out["slots_after"] == 9
+    assert out["slots_freed"] == 0
+
+
+def test_same_recipe_trap_is_kept_not_recycled():
+    out = compute_plan(CATALOG, {}, {"floor_launcher": 20})
+    assert out["slots_after"] == 1
+    assert not any(out["recycle"].values()) and not any(out["craft"].values())
+    assert out["kept"]["floor_launcher"] == 20
+
+
+def test_alternatives_listed_for_identical_recipes():
+    out = compute_plan(CATALOG, {"planks": 100}, {})
+    assert "floor_launcher" in out["alternatives"]["wall_launcher"]
+    assert "wall_launcher" in out["alternatives"]["floor_launcher"]
+    assert "broadside" not in out["alternatives"]
 
 
 def test_api_roundtrip_and_validation():
