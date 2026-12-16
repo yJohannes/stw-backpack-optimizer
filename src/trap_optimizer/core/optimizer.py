@@ -6,15 +6,20 @@ from typing import Generic, Hashable, Mapping, Sequence, TypeVar
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
-from .domain import Schematic, StackLimits
 from .inventory import inventory_slots
+from .models import Schematic, StackLimits
 
 T = TypeVar("T", bound=Hashable)
 
 
+class SolverError(RuntimeError):
+    """The solver did not prove an optimal plan."""
+
+
 @dataclass(frozen=True)
 class IlpModel:
-    """min c^T z  s.t.  lb <= A z <= ub,  z integer, z >= 0."""
+    """min c^T z  s.t.  lb <= A z <= ub,  z integer, 0 <= z <= bounds."""
+
     c: np.ndarray
     constraint: LinearConstraint
     integrality: np.ndarray
@@ -36,8 +41,8 @@ def _max_crafts(A: np.ndarray, M: np.ndarray) -> np.ndarray:
     """Upper bound on each trap: how many the stock could pay for alone."""
     caps = np.zeros(A.shape[0], dtype=np.int64)
     for i, row in enumerate(A):
-        limits = [int(M[j] // row[j]) for j in range(len(row)) if row[j] > 0]
-        caps[i] = min(limits) if limits else 0
+        per_material = [int(M[j] // row[j]) for j in range(len(row)) if row[j] > 0]
+        caps[i] = min(per_material) if per_material else 0
     return caps
 
 
@@ -51,11 +56,13 @@ def build_ilp(A: np.ndarray, M: np.ndarray, limits: StackLimits) -> IlpModel:
     """
     n, k = A.shape
     at = A.T
-    matrix = np.block([
-        [at,         np.zeros((k, k)),            np.zeros((k, n))],
-        [at,         limits.material * np.eye(k), np.zeros((k, n))],
-        [np.eye(n),  np.zeros((n, k)),            -limits.trap * np.eye(n)],
-    ])
+    matrix = np.block(
+        [
+            [at, np.zeros((k, k)), np.zeros((k, n))],
+            [at, limits.material * np.eye(k), np.zeros((k, n))],
+            [np.eye(n), np.zeros((n, k)), -limits.trap * np.eye(n)],
+        ]
+    )
     lb = np.concatenate([np.full(k, -np.inf), M, np.full(n, -np.inf)])
     ub = np.concatenate([M, np.full(k, np.inf), np.zeros(n)])
 
@@ -70,7 +77,7 @@ def build_ilp(A: np.ndarray, M: np.ndarray, limits: StackLimits) -> IlpModel:
     )
 
 
-def solve_ilp(model: IlpModel, time_limit: float = 20.0) -> np.ndarray:
+def solve_ilp(model: IlpModel, time_limit: float = 10.0) -> np.ndarray:
     result = milp(
         c=model.c,
         constraints=model.constraint,
@@ -79,7 +86,7 @@ def solve_ilp(model: IlpModel, time_limit: float = 20.0) -> np.ndarray:
         options={"time_limit": time_limit, "mip_rel_gap": 0.0},
     )
     if result.status != 0 or result.x is None:  # 0 = proven optimal
-        raise RuntimeError(f"No proven optimal plan: {result.message}")
+        raise SolverError(f"No proven optimal plan: {result.message}")
     return np.round(result.x).astype(int)
 
 

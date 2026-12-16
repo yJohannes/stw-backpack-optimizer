@@ -1,0 +1,23 @@
+:root {
+  --bg: #14283d;
+  --panel: #1c3555;
+  --panel-2: #27476e;
+  --field: #112238;
+  --line: #3b5c86;
+  --text: #e8eff7;
+  --muted: #97aecb;
+  --accent: #79c7ea;
+  --gold: #e9c46a;
+  --good: #7bc062;
+  --danger: #e8707c;
+  --r-wall: #5aa2dc;
+  --r-ceiling: #a47fd0;
+  --r-floor: #78b551;
+  --r-material: #9fb3cf;
+  --tile: 60px;
+  --head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+@media (max-width: 860px) {
+  :root { --tile: 52px; }
+}

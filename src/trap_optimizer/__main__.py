@@ -1,12 +1,16 @@
 import uvicorn
 
+from .config import Settings
+
 
 def main() -> None:
+    settings = Settings.from_env()
     uvicorn.run(
-        "trap_optimizer.app:app",
-        host="127.0.0.1",
-        port=8000,
-        reload=True
+        "trap_optimizer.api.app:create_app",
+        factory=True,
+        host=settings.host,
+        port=settings.port,
+        reload=settings.reload,
     )
 
 
