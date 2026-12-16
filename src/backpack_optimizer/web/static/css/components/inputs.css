@@ -1,6 +1,6 @@
 .cols, .row { display: grid; grid-template-columns: var(--tile) minmax(0, 1fr); gap: 10px; }
 /* .fields { display: grid; grid-template-columns: minmax(0, 1fr) 100px minmax(0, .8fr); gap: 6px; } */
-.fields { display: grid; grid-template-columns: minmax(0, 1.25fr) 130px minmax(0, .9fr); gap: 6px; }
+.fields { display: grid; grid-template-columns: minmax(0, 1.25fr) 125px minmax(0, .9fr); gap: 6px; }
 
 
 .cols {
@@ -41,7 +41,7 @@
 .field input:not(:placeholder-shown) + .x { display: grid; }
 .x:hover { color: var(--text); background: #ffffff22; }
 
-.stepper { display: grid; grid-template-columns: 20px minmax(0, 1fr) 20px; }
+.stepper { display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; }
 .stepper .field input { border-radius: 0; border-left: 0; border-right: 0; }
 .step {
   padding: 0; cursor: pointer; color: var(--accent); font: 700 17px/1 var(--head);
