@@ -1,5 +1,9 @@
 # Fortnite: STW Backpack Optimizer
 
+<p align="center">
+  <img src="assets/stw-backpack-optimizer.png" width="800" alt="stw-backpackoptimizer screenshot">
+</p>
+
 **[Open the live site](https://yJohannes.github.io/stw-backpack-optimizer)**
 
 Frees up inventory slots in Fortnite: Save the World. Enter the traps and materials you
