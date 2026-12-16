@@ -1,5 +1,7 @@
 # Fortnite: STW Backpack Optimizer
 
+**[Open the live site](https://yJohannes.github.io/stw-backpack-optimizer)**
+
 Frees up inventory slots in Fortnite: Save the World. Enter the traps and materials you
 own and the tool works out what to recycle and craft so your backpack takes up as few
 slots as possible.
@@ -27,22 +29,42 @@ The model is explained step by step in [docs/math.md](docs/math.md).
 - Search, "owned only" filter, copy plan to clipboard
 - Works on desktop and mobile
 
-## Requirements
+## Two ways to run it
+
+| | Hosted (GitHub Pages) | Local (FastAPI) |
+|---|---|---|
+| Where the solver runs | In your browser, via [Pyodide](https://pyodide.org) | On a Python server |
+| Needs | A modern browser and internet access | Python and Poetry |
+| First load | Slow: downloads Python, NumPy and SciPy (tens of MB), then cached | Instant |
+| Best for | Just using the tool | Development |
+
+Both use the same `core/` and `services/` Python code, so results are identical.
+
+## Requirements (local)
 
 - Python 3.10 or newer
 - [Poetry](https://python-poetry.org/)
 
-## Quick start
+## Quick start (local)
 
 ```bash
 git clone https://github.com/yJohannes/stw-backpack-optimizer.git
-cd backpack-optimizer
+cd stw-backpack-optimizer
 poetry install
 poetry run backpack-optimizer
 ```
 
 Then open http://127.0.0.1:8000.
 
+### Configuration
+
+Set these environment variables before starting:
+
+| Variable | Default | Description |
+|---|---|---|
+| `STW_HOST` | `127.0.0.1` | Interface to bind to |
+| `STW_PORT` | `8000` | Port to listen on |
+| `STW_RELOAD` | off | `1` enables auto-reload for development |
 
 ## Development
 
@@ -59,11 +81,15 @@ poetry run uvicorn backpack_optimizer.api.app:create_app --factory --reload
 src/backpack_optimizer/
 ├── core/       pure logic: models, slot math, ILP (no I/O)
 ├── services/   use cases built on core
-├── api/        FastAPI layer: validation, error translation
+├── api/        FastAPI layer: validation, error translation (local only)
 ├── data/       schematics.json
 └── web/        static frontend (native ES modules, no build step)
-docs/           math write-up
-tests/          unit and API tests
+scripts/
+├── build_pages.py   builds the static site into dist/
+└── pages/           browser-only api.js and Pyodide worker.js
+.github/workflows/   GitHub Pages deployment
+docs/               math write-up
+tests/              unit and API tests
 ```
 
 Dependencies point one way: `api` -> `services` -> `core`. `core` imports nothing else
@@ -76,9 +102,34 @@ from the package.
 
 The solver, API and UI pick it up automatically. Missing images fall back to initials.
 
-## API
+## Deployment (GitHub Pages)
 
-Interactive docs are served at `/docs` while the app runs.
+Pages only serves static files, so the hosted site has no server. The build swaps the
+HTTP client for one that talks to a Web Worker running the Python code in Pyodide.
+
+```bash
+python scripts/build_pages.py            # writes dist/
+python -m http.server -d dist 8765       # preview at http://localhost:8765
+```
+
+The build copies the frontend, turns `schematics.json` into `static/data/catalog.json`,
+zips `core/` and `services/` for the worker, and replaces `api.js` with the browser
+version from `scripts/pages/`. `dist/` is git-ignored and never committed.
+
+Deployment is automatic: every push to `main` runs `.github/workflows/pages.yml`, which
+builds the site and publishes it. One-time setup: **Settings -> Pages -> Source: GitHub
+Actions**.
+
+Notes:
+
+- Pyodide and its packages load from the jsDelivr CDN, so the hosted site needs internet access.
+- Asset URLs are relative, so the site works under the `/stw-backpack-optimizer/` path that Pages uses.
+- Local development is unchanged and still uses FastAPI.
+
+## API (local server only)
+
+The hosted site has no HTTP API. When running locally, interactive docs are served at
+`/docs`.
 
 | Method | Path | Description |
 |---|---|---|

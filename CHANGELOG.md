@@ -6,6 +6,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added with GitHub Pages deployment; the solver runs in the browser via Pyodide
+
 ## [1.0.0] - 2026-12-16
 
 First stable release.

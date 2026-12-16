@@ -2,7 +2,8 @@ import { catalog } from "../catalog.js";
 import { el } from "../lib/dom.js";
 import { initials } from "../lib/format.js";
 
-const imageUrl = (kind, id) => `/static/img/${kind}/${id}.webp`;
+// const imageUrl = (kind, id) => `/static/img/${kind}/${id}.webp`;
+const imageUrl = (kind, id) => new URL(`../../img/${kind}/${id}.webp`, import.meta.url).href;
 
 function attachImage(host, kind, id) {
   const img = el("img", { src: imageUrl(kind, id), alt: "", loading: "lazy" });
