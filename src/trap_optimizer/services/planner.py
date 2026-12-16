@@ -19,6 +19,7 @@ class PlanResult:
     slots_before: int
     slots_after: int
     slots_freed: int
+    pool: dict[str, int]          # stock + all owned traps recycled
     holdings: dict[str, int]      # traps held at the end
     kept: dict[str, int]          # owned traps left untouched
     recycle: dict[str, int]       # net traps to recycle
@@ -72,6 +73,7 @@ def compute_plan(
         slots_before=before,
         slots_after=after,
         slots_freed=before - after,
+        pool={m.id: pool.get(m.id, 0) for m in catalog.materials},
         holdings=holdings,
         kept=kept,
         recycle=recycle,

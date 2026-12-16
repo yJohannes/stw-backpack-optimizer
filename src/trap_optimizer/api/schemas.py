@@ -12,6 +12,7 @@ class PlanResponse(BaseModel):
     slots_before: int
     slots_after: int
     slots_freed: int
+    pool: dict[str, int]
     holdings: dict[str, int]
     kept: dict[str, int]
     recycle: dict[str, int]
