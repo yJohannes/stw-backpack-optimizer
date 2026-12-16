@@ -21,7 +21,7 @@
   max-width: 100%; color: #b9cbe0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   font: 600 16px/1.15 var(--head); letter-spacing: .04em; text-transform: uppercase;
 }
-.nameline .recipe { margin-left: auto; }
+.nameline .recipe { margin-left: 7px; }
 .row.has .name { color: var(--text); }
 .row.has .tile { border-color: var(--accent); border-bottom-color: var(--rar); }
 
