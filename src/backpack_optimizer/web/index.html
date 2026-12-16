@@ -23,11 +23,18 @@
       <span class="sep"></span>
       <b>Backpack Optimizer</b>
     </div>
-    <nav class="tabs" id="tabs" aria-label="Saved configurations"></nav>
+    <div class="tabs-wrap">
+      <nav class="tabs" id="tabs" aria-label="Saved configurations"></nav>
+      <button class="tab tab-add" id="add" type="button" title="New configuration" aria-label="New configuration">+</button>
+    </div>
     <div class="bar-actions">
       <button class="btn ghost" id="dup" type="button">Duplicate</button>
       <button class="btn ghost" id="del" type="button">Delete</button>
       <button class="btn ghost" id="clear" type="button">Clear</button>
+    </div>
+    <div class="loader" id="loader" hidden role="status">
+      <span class="loader-bar" aria-hidden="true"></span>
+      <span class="loader-text"></span>
     </div>
   </header>
 
@@ -42,8 +49,8 @@
         <aside class="tip" id="tips">
           <!-- <span class="tip-i" aria-hidden="true">i</span> -->
           <ul>
-            <li><b>Enter what you own:</b> traps and loose materials. Every trap is recycled (100% back), then the best set to craft is found to free the most slots.</li>
-            <li><b>Total, Stacks and Extra</b> stay in sync. Keys <kbd>↑</kbd>/<kbd>↓</kbd> in Total adds 1, <kbd>Shift</kbd> adds 10.</li>
+            <li><b>Enter what you own:</b> traps and loose materials. Every trap is recycled, then the best set to craft is found to free the most slots.</li>
+            <li><b>Total, Stacks and Loose</b> stay in sync. Keys <kbd>↑</kbd>/<kbd>↓</kbd> in Total adds 1, <kbd>Shift</kbd> adds 10.</li>
             <li>Traps with the same recipe are interchangeable. Use the tabs up top to save separate setups.</li>
           </ul>
           <button class="tip-x" id="tips-close" type="button" aria-label="Hide tips">×</button>

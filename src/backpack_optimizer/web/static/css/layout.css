@@ -1,5 +1,6 @@
 body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
   overflow: hidden;
@@ -7,9 +8,10 @@ body {
 
 /* ---------- top bar ---------- */
 .bar {
+  position: relative; z-index: 20;
   display: flex; align-items: center; gap: 14px;
   min-height: 44px; padding: 0 14px;
-  background: #0f2238cc; border-bottom: 1px solid var(--line);
+  background: #0f2238; border-bottom: 1px solid var(--line);
 }
 .brand {
   flex: none; display: flex; align-items: center; gap: 9px; white-space: nowrap;
@@ -45,11 +47,18 @@ body {
 @media (max-width: 860px) {
   body { display: block; height: auto; min-height: 100dvh; overflow: visible; }
   .brand { font-size: 15px; }
-  .bar { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
-  .bar-actions { margin-left: auto; }
   .tabs { order: 3; flex: 1 1 100%; }
   .layout { display: block; padding: 10px; }
   .panel { margin-bottom: 10px; }
   .scroll { overflow: visible; padding: 0 10px 12px; }
   .jump { display: block; }
+
+
+  .bar { flex-wrap: wrap; gap: 6px; padding: 6px 10px; position: sticky; top: 0; }
+  .brand { order: 1; flex: 1 1 100%; }
+  .bar-actions { order: 2; flex: 1 1 100%; gap: 4px; }
+  .bar-actions .btn { flex: 1; }
+  .cols { position: static; }
+  .tabs-wrap { order: 3; flex: 1 1 100%; }
+  html { scroll-padding-top: 120px; }
 }

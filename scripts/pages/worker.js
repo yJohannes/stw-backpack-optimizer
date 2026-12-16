@@ -29,8 +29,12 @@ def plan(text):
 let py;
 
 async function init(catalogText) {
+  const say = (text) => self.postMessage({ type: "progress", text });
+  say("Downloading Python…");
   py = await loadPyodide({ indexURL: PYODIDE });
+  say("Loading NumPy and SciPy…");
   await py.loadPackage(["numpy", "scipy"]);
+  say("Starting the solver…");
   const zip = await (await fetch(new URL("../py/backpack_optimizer.zip", self.location))).arrayBuffer();
   py.unpackArchive(zip, "zip", { extractDir: "/home/pyodide" });
   py.runPython(PY);
@@ -47,6 +51,8 @@ self.onmessage = async ({ data }) => {
       self.postMessage({ type: "result", ...out });
     }
   } catch (err) {
-    self.postMessage({ type: "result", error: String(err) });
+    self.postMessage(data.type === "init"
+      ? { type: "fatal", error: `Could not load the solver: ${err}` }
+      : { type: "result", error: String(err) });
   }
 };

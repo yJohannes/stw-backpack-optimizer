@@ -5,7 +5,7 @@ import { activeValues, setAmount } from "../store.js";
 import { recipe, tile } from "./tile.js";
 
 /**
- * The left panel: one row per trap and material with linked Total / Stacks / Extra fields.
+ * The left panel: one row per trap and material with linked Total / Stacks / Loose fields.
  * `onChange` fires after every edit.
  */
 export function createInputs({ host, noMatch, onChange }) {
@@ -46,7 +46,7 @@ export function createInputs({ host, noMatch, onChange }) {
       type: "text", inputmode: "numeric", autocomplete: "off", spellcheck: "false",
       placeholder: "0", "aria-label": `${item.name} ${label}`,
     });
-    const full = mk("total amount"), stacks = mk("stacks"), over = mk("extra");
+    const full = mk("total amount"), stacks = mk("stacks"), over = mk("loose");
     const get = () => getValue(group, item.id);
     const set = (total, skip) => commit(group, item.id, total, skip);
     const stackPart = () => Math.floor(get() / limit) * limit;
@@ -106,7 +106,7 @@ export function createInputs({ host, noMatch, onChange }) {
     host.append(el("div", { class: "cols" },
       el("div"),
       el("div", { class: "fields" },
-        el("div", {}, "Total"), el("div", {}, "Stacks"), el("div", {}, "Extra"))));
+        el("div", {}, "Total"), el("div", {}, "Stacks"), el("div", {}, "Loose"))));
 
     const categories = [...new Set(catalog.traps.map((t) => t.category))];
     makeSection("Traps", categories.map((cat) => ({

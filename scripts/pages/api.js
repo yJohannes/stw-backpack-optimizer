@@ -6,11 +6,23 @@ let busy = false;
 let current = null;
 let queued = null; // latest request wins
 
+const loader = document.getElementById("loader");
+
+function setLoader(text, failed = false) {
+  if (!loader) return;
+  loader.hidden = text === null;
+  loader.classList.toggle("fail", failed);
+  loader.querySelector(".loader-text").textContent = text ?? "";
+}
+
 function start(catalogText) {
+  setLoader("Loading solver… (first visit only, then cached)");
   worker = new Worker(new URL("./worker.js", import.meta.url));
-  ready = new Promise((resolve) => {
+  ready = new Promise((resolve, reject) => {
     worker.onmessage = ({ data }) => {
-      if (data.type === "ready") { resolve(); return; }
+      if (data.type === "progress") { setLoader(data.text); return; }
+      if (data.type === "ready") { setLoader(null); resolve(); return; }
+      if (data.type === "fatal") { setLoader(data.error, true); reject(new Error(data.error)); return; }
       const job = current;
       busy = false;
       current = null;
@@ -20,12 +32,20 @@ function start(catalogText) {
       pump();
     };
   });
+  ready.catch(() => {});   // reported through pump(); avoids an unhandled rejection
   worker.postMessage({ type: "init", catalog: catalogText });
 }
 
 async function pump() {
   if (busy || !queued) return;
-  await ready;
+  try {
+    await ready;
+  } catch (err) {
+    const job = queued;
+    queued = null;
+    job?.reject(err);
+    return;
+  }
   if (busy || !queued) return;
   const job = queued;
   queued = null;

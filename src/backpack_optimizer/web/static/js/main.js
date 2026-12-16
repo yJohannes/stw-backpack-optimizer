@@ -30,7 +30,10 @@ async function init() {
     noMatch: $("#no-match"),
     onChange: plan.schedule,
   });
-  const tabs = createTabs({ host: $("#tabs"), deleteButton: $("#del"), onChange: syncAll });
+
+  const tabs = createTabs({
+    host: $("#tabs"), addButton: $("#add"), deleteButton: $("#del"), onChange: syncAll,
+  });
 
   /** Re-render everything from the active config. */
   function syncAll() {
