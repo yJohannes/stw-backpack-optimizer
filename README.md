@@ -16,7 +16,7 @@ slots as possible.
 ## How it works
 
 Material stacks hold 999 and trap stacks hold 200, so a half-empty stack wastes a whole
-slot. The optimizer recycles every trap you own (100% of the materials come back), pools
+slot. The optimizer recycles every trap you own, pools
 that with your loose materials, and uses an integer linear program to choose the crafting
 plan that ends with the fewest slots. Traps that share a recipe are treated as one choice,
 so nothing is recycled just to be crafted again.
