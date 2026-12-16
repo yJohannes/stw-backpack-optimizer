@@ -25,7 +25,7 @@ The model is explained step by step in [docs/math.md](docs/math.md).
 
 ## Features
 
-- Linked **Total / Stacks / Extra** inputs for every trap and material
+- Linked **Total / Stacks / Loose** inputs for every trap and material
 - Plan split into **Keep, Recycle and Craft**, plus leftover materials
 - Same-recipe traps shown side by side so you can pick either
 - Summary of your total materials if everything were recycled
