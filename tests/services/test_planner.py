@@ -84,6 +84,12 @@ def test_rejects_bad_input(catalog, stock, owned):
     with pytest.raises(PlanInputError):
         compute_plan(catalog, stock, owned)
 
+
+def test_non_proven_plan_never_worse_than_baseline(catalog):
+    out = compute_plan(catalog, {}, {"wall_darts": 5000, "broadside": 3001})
+    assert out.slots_freed >= 0
+
+
 def test_pool_is_stock_plus_all_recycled(catalog):
     out = compute_plan(catalog, {"planks": 10}, {"broadside": 20})
     assert out.pool["planks"] == 10 + 7 * 20
