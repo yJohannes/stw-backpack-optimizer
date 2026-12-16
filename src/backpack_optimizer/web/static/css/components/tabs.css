@@ -20,6 +20,10 @@ input.tab-name {
 }
 input.tab-name:focus { outline: 1px solid var(--accent); background: var(--field); }
 
+.tabs-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; }
+.tabs-wrap .tabs { flex: 0 1 auto; min-width: 0; }
+.tab-add { flex: none; }
+
 /* Fallback for browsers without field-sizing (older Firefox):
    a hidden copy of the text sizes a grid cell, and the input fills it. */
 @supports not (field-sizing: content) {

@@ -4,7 +4,10 @@ import {
 } from "../store.js";
 
 /** Saved-config tabs. `onChange` fires after the active config switches or is added. */
-export function createTabs({ host, deleteButton, onChange }) {
+
+export function createTabs({ host, addButton, deleteButton, onChange }) {
+  addButton.addEventListener("click", () => { addConfig(nextName(), emptyValues()); onChange(); });
+
   function activeTab(config) {
     const input = el("input", {
       class: "tab-name", type: "text", value: config.name, maxlength: "40",
@@ -38,11 +41,6 @@ export function createTabs({ host, deleteButton, onChange }) {
         host.append(b);
       }
     }
-    const add = el("button", {
-      class: "tab tab-add", type: "button", title: "New configuration", "aria-label": "New configuration",
-    }, "+");
-    add.addEventListener("click", () => { addConfig(nextName(), emptyValues()); onChange(); });
-    host.append(add);
 
     deleteButton.disabled = configs().length < 2;
     host.querySelector(".active")?.scrollIntoView({ inline: "nearest", block: "nearest" });
