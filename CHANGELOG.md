@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/).
 
 
+## [Unreleased]
+
+## [1.1.2] - 2026-12-16
+
+### Added
+- Loading indicator on the hosted site while the in-browser solver starts, with stage
+  labels and an error message if loading fails (for example when offline).
+
+### Changed
+- Denser mobile layout: smaller item images, tighter spacing and smaller inputs.
+- Mobile header now stacks in three rows: brand, then Duplicate / Delete / Clear, then
+  the configuration tabs.
+
+### Fixed
+- Oversized trap and material images on mobile.
+- Page header now stays at the top of the page when scrolling on mobile.
+
 ## [1.1.1] - 2026-12-16
 
 ### Fixed
@@ -36,5 +53,8 @@ First stable release.
 - HTTP API: `GET /api/catalog` and `POST /api/plan`.
 - Warning when the solver hits its time limit and the plan may not be optimal.
 
-[Unreleased]: https://github.com/yJohannes/stw-backpack-optimizer/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/yJohannes/stw-backpack-optimizer/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/yjohannes/stw-backpack-optimizer/compare/v1.1.1...v1.1.2
+[1.1.1]: https://github.com/yjohannes/stw-backpack-optimizer/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/yjohannes/stw-backpack-optimizer/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/yJohannes/stw-backpack-optimizer/releases/tag/v1.0.0
