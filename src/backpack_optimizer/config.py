@@ -18,7 +18,7 @@ class Settings:
     @classmethod
     def from_env(cls) -> Settings:
         return cls(
-            host=os.getenv("STW_HOST", cls.host),
-            port=int(os.getenv("STW_PORT", cls.port)),
-            reload=os.getenv("STW_RELOAD", "").lower() in {"1", "true", "yes"},
+            host=os.getenv("BPO_HOST", cls.host),
+            port=int(os.getenv("BPO_PORT", cls.port)),
+            reload=os.getenv("BPO_RELOAD", "").lower() in {"1", "true", "yes"},
         )
