@@ -10,18 +10,20 @@ export function createTabs({ host, deleteButton, onChange }) {
       class: "tab-name", type: "text", value: config.name, maxlength: "40",
       spellcheck: "false", "aria-label": "Configuration name",
     });
-    const fit = () => { input.style.width = `${Math.max(6, input.value.length + 1)}ch`; };
-    fit();
-    input.addEventListener("input", () => { renameActive(input.value); fit(); });
+    const tab = el("div", { class: "tab active", "data-value": config.name }, input);
+    input.addEventListener("input", () => {
+      renameActive(input.value);
+      tab.dataset.value = input.value;   // only used by the CSS fallback
+    });
     input.addEventListener("blur", () => {
       if (!activeConfig().name.trim()) {
         renameActive(nextName());
         input.value = activeConfig().name;
-        fit();
+        tab.dataset.value = input.value;
       }
     });
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") input.blur(); });
-    return el("div", { class: "tab active" }, input);
+    return tab;
   }
 
   function render() {
