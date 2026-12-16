@@ -31,6 +31,7 @@ class CraftingPlan(Generic[T]):
     crafts: Mapping[T, int]
     remaining: Mapping[str, int]
     limits: StackLimits
+    optimal: bool = True
 
     @property
     def total_slots(self) -> int:
@@ -77,7 +78,8 @@ def build_ilp(A: np.ndarray, M: np.ndarray, limits: StackLimits) -> IlpModel:
     )
 
 
-def solve_ilp(model: IlpModel, time_limit: float = 10.0) -> np.ndarray:
+def solve_ilp(model: IlpModel, time_limit: float = 10.0) -> tuple[np.ndarray, bool]:
+    """Return (solution, proven_optimal). Raises only if HiGHS found nothing at all."""
     result = milp(
         c=model.c,
         constraints=model.constraint,
@@ -85,16 +87,18 @@ def solve_ilp(model: IlpModel, time_limit: float = 10.0) -> np.ndarray:
         bounds=model.bounds,
         options={"time_limit": time_limit, "mip_rel_gap": 0.0},
     )
-    if result.status != 0 or result.x is None:  # 0 = proven optimal
-        raise SolverError(f"No proven optimal plan: {result.message}")
-    return np.round(result.x).astype(int)
+    if result.x is None:
+        raise SolverError(f"No plan found: {result.message}")
+    return np.round(result.x).astype(int), result.status == 0  # 0 = proven optimal
 
 
 def optimize_crafting(
     stock: Mapping[str, int],
     schematics: Mapping[T, Schematic],
     limits: StackLimits = StackLimits(),
+    baseline: Mapping[T, int] | None = None,
 ) -> CraftingPlan[T]:
+    """Best plan found. `baseline` is a known-feasible fallback (e.g. keep everything)."""
     traps: Sequence[T] = list(schematics)
     materials = list(stock)
     for schematic in schematics.values():
@@ -105,11 +109,29 @@ def optimize_crafting(
     A = np.array([[schematics[t].materials.get(m, 0) for m in materials] for t in traps])
     M = np.array([stock.get(m, 0) for m in materials])
 
-    z = solve_ilp(build_ilp(A, M, limits))
-    x = z[: len(traps)]
-    remaining = M - A.T @ x
-    return CraftingPlan(
-        crafts={t: int(q) for t, q in zip(traps, x)},
-        remaining={m: int(r) for m, r in zip(materials, remaining)},
-        limits=limits,
-    )
+    def make_plan(x: np.ndarray, optimal: bool) -> CraftingPlan[T]:
+        remaining = M - A.T @ x
+        return CraftingPlan(
+            crafts={t: int(q) for t, q in zip(traps, x)},
+            remaining={m: int(r) for m, r in zip(materials, remaining)},
+            limits=limits,
+            optimal=optimal,
+        )
+
+    candidates: list[CraftingPlan[T]] = []
+    try:
+        z, proven = solve_ilp(build_ilp(A, M, limits))
+        x = z[: len(traps)]
+        if (M - A.T @ x >= 0).all():  # rounding must not overspend
+            candidates.append(make_plan(x, proven))
+    except SolverError:
+        pass
+
+    if baseline is not None:
+        x0 = np.array([baseline.get(t, 0) for t in traps], dtype=np.int64)
+        if (M - A.T @ x0 >= 0).all():
+            candidates.append(make_plan(x0, False))
+
+    if not candidates:
+        raise SolverError("No feasible plan found.")
+    return min(candidates, key=lambda p: p.total_slots)  # ties keep the solver's plan

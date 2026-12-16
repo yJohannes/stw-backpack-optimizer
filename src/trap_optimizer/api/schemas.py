@@ -20,6 +20,7 @@ class PlanResponse(BaseModel):
     recycled: dict[str, int]
     remaining: dict[str, int]
     alternatives: dict[str, list[str]]
+    optimal: bool = True
 
 
 class LimitsModel(BaseModel):
