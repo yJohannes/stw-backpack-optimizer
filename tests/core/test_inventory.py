@@ -1,12 +1,12 @@
 import pytest
 
-from trap_optimizer.core.inventory import (
+from backpack_optimizer.core.inventory import (
     inventory_slots,
     pooled_materials,
     recycled_materials,
     slots_needed,
 )
-from trap_optimizer.core.models import StackLimits
+from backpack_optimizer.core.models import StackLimits
 
 
 @pytest.mark.parametrize("n,expected", [(0, 0), (1, 1), (999, 1), (1000, 2)])

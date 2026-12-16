@@ -1,7 +1,7 @@
 import numpy as np
 
-from trap_optimizer.core.models import Schematic, StackLimits
-from trap_optimizer.core.optimizer import build_ilp, optimize_crafting
+from backpack_optimizer.core.models import Schematic, StackLimits
+from backpack_optimizer.core.optimizer import build_ilp, optimize_crafting
 
 LIMITS = StackLimits()
 

@@ -9,7 +9,7 @@ treated as one choice, so nothing is recycled just to be crafted again.
 
 ```bash
 poetry install
-poetry run trap-optimizer        # http://127.0.0.1:8000
+poetry run backpack-optimizer        # http://127.0.0.1:8000
 ```
 
 Settings come from environment variables: `STW_HOST`, `STW_PORT`, `STW_RELOAD=1`.
@@ -20,12 +20,12 @@ Settings come from environment variables: `STW_HOST`, `STW_PORT`, `STW_RELOAD=1`
 poetry run pytest
 poetry run ruff check . && poetry run ruff format --check .
 poetry run mypy src
-poetry run uvicorn trap_optimizer.api.app:create_app --factory --reload
+poetry run uvicorn backpack_optimizer.api.app:create_app --factory --reload
 ```
 
 ## Add a trap or material
 
-1. Add it to `src/trap_optimizer/data/schematics.json` (ids are lowercase snake_case).
+1. Add it to `src/backpack_optimizer/data/schematics.json` (ids are lowercase snake_case).
 2. Drop `<id>.webp` into `web/static/img/traps/` or `web/static/img/materials/`.
 
 The solver, API and UI pick it up automatically. Missing images fall back to initials.

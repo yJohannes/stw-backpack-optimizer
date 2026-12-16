@@ -1,7 +1,7 @@
 import pytest
 
-from trap_optimizer.core.inventory import inventory_slots
-from trap_optimizer.services.planner import PlanInputError, compute_plan
+from backpack_optimizer.core.inventory import inventory_slots
+from backpack_optimizer.services.planner import PlanInputError, compute_plan
 
 
 @pytest.mark.parametrize(

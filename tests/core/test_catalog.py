@@ -1,6 +1,6 @@
 import pytest
 
-from trap_optimizer.core.catalog import parse_catalog
+from backpack_optimizer.core.catalog import parse_catalog
 
 
 def _data(**overrides):

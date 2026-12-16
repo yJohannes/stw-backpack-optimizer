@@ -1,9 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from trap_optimizer.api.app import create_app
-from trap_optimizer.config import CATALOG_PATH
-from trap_optimizer.core.catalog import load_catalog
+from backpack_optimizer.api.app import create_app
+from backpack_optimizer.config import CATALOG_PATH
+from backpack_optimizer.core.catalog import load_catalog
 
 
 @pytest.fixture(scope="session")

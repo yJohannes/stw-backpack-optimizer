@@ -6,7 +6,7 @@ from .config import Settings
 def main() -> None:
     settings = Settings.from_env()
     uvicorn.run(
-        "trap_optimizer.api.app:create_app",
+        "backpack_optimizer.api.app:create_app",
         factory=True,
         host=settings.host,
         port=settings.port,
