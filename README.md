@@ -6,7 +6,7 @@
 
 **[> Try the live site <](https://yJohannes.github.io/stw-backpack-optimizer)**
 
-Frees up inventory slots in Fortnite: Save the World. Enter the traps and materials you
+Frees up inventory slots in Fortnite: Save the World using integer linear programming (ILP). Enter the traps and materials you
 own and the tool works out what to recycle and craft so your backpack takes up as few
 slots as possible.
 
