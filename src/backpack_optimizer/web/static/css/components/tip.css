@@ -1,0 +1,23 @@
+.tip {
+  position: relative; display: flex; gap: 10px; margin: 10px 0 2px; padding: 10px 28px 10px 12px;
+  background: #79c7ea14; border-left: 3px solid var(--accent); border-radius: 0 3px 3px 0;
+  font-size: 13px; line-height: 1.35; color: #cfdcec;
+}
+.tip ul { margin: 0; padding-left: 16px; }
+.tip li + li { margin-top: 3px; }
+.tip b { color: var(--text); }
+.tip-i {
+  flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px;
+  color: #0a1c2e; background: var(--accent); border-radius: 50%; font: 700 12px/1 var(--head);
+}
+.tip kbd {
+  display: inline-block;
+  padding: 0px 4px  1px 4px;
+  font: 600 11px 'Barlow', sans-serif; color: var(--text);
+  background: var(--field); border: 1px solid var(--line); border-radius: 3px;
+}
+.tip-x {
+  position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; padding: 0; cursor: pointer;
+  color: var(--muted); background: transparent; border: 0; border-radius: 50%; font: 700 15px/1 sans-serif;
+}
+.tip-x:hover { color: var(--text); background: #ffffff22; }

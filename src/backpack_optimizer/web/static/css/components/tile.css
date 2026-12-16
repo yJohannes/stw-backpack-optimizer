@@ -1,0 +1,28 @@
+/* rarity */
+.wall { --rar: var(--r-wall); }
+.ceiling { --rar: var(--r-ceiling); }
+.floor { --rar: var(--r-floor); }
+.material { --rar: var(--r-material); }
+
+/* inventory-slot tile */
+.tile {
+  position: relative; flex: none; display: grid; place-items: center; overflow: hidden;
+  width: var(--s, var(--tile)); height: var(--s, var(--tile));
+  background: linear-gradient(160deg, #3a6794, #20405f);
+  border: 2px solid #0b192a; border-bottom: 4px solid var(--rar); border-radius: 3px;
+}
+.tile img { width: 100%; height: 100%; object-fit: contain; }
+.tile.noimg::after, .ico.noimg::after {
+  content: attr(data-initials); font: 700 calc(var(--s, var(--tile)) * .34) var(--head); color: var(--rar, var(--muted));
+}
+
+/* small inline icon */
+.ico { flex: none; display: inline-grid; place-items: center; width: var(--s); height: var(--s); }
+.ico img { width: 100%; height: 100%; object-fit: contain; }
+.ico.noimg { background: #ffffff12; border-radius: 3px; }
+.ico.noimg::after { font-size: calc(var(--s) * .4); }
+
+/* recipe: amount, then icon */
+.recipe { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+.ing { display: inline-flex; align-items: center; gap: 3px; }
+.ing b { font: 700 14px/1 var(--head); color: #cfdcec; font-variant-numeric: tabular-nums; }

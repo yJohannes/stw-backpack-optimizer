@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-16
+
+First stable release.
+
+### Added
+- Optimizer that finds the crafting plan using the fewest inventory slots, based on an
+  integer linear program ([math write-up](docs/math.md)).
+- Recycling of all owned traps (100% materials back), pooled with loose materials.
+- Plan split into Keep, Recycle and Craft, plus leftover materials and a summary of
+  total materials if everything were recycled.
+- Same-recipe traps merged into one choice and shown side by side, so nothing is
+  recycled just to be crafted again.
+- Web UI with linked Total / Stacks / Extra inputs, clear buttons, search, an "owned only"
+  filter and a dismissible how-to box.
+- Saved, named configurations in the browser, with duplicate, delete and clear.
+- Copy plan to clipboard.
+- Responsive layout: two panels on desktop, a single scrolling page on mobile.
+- JSON-driven catalog of traps, materials and recipes (`schematics.json`).
+- HTTP API: `GET /api/catalog` and `POST /api/plan`.
+- Warning when the solver hits its time limit and the plan may not be optimal.
+
+[Unreleased]: https://github.com/yJohannes/stw-backpack-optimizer/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/yJohannes/stw-backpack-optimizer/releases/tag/v1.0.0

@@ -1,0 +1,26 @@
+.toolbar {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line);
+}
+.panel-title { font: 700 20px/1 var(--head); letter-spacing: .1em; text-transform: uppercase; margin-right: auto; }
+
+.status { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+body.busy .dot { background: var(--gold); animation: pulse .7s infinite alternate; }
+@keyframes pulse { to { opacity: .25; } }
+
+#search {
+  flex: 1; min-width: 0; height: 30px; padding: 0 10px;
+  color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 3px;
+  font: 500 14px 'Barlow', sans-serif;
+}
+#search:focus { outline: none; border-color: var(--accent); }
+.toggle { flex: none; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--gold); }
+
+.icon-btn {
+  flex: none; width: 26px; height: 26px; padding: 0; cursor: pointer;
+  color: var(--accent); background: var(--panel-1); border: 1px solid var(--line); border-radius: 2px;
+  font: 700 14px/1 var(--head);
+}
+.icon-btn:hover { background: var(--panel-2); }

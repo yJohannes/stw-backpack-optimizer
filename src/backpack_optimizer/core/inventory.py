@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Hashable, Mapping, TypeVar
 
-from .domain import Schematic, StackLimits
+from .models import Schematic, StackLimits
 
 T = TypeVar("T", bound=Hashable)  # trap id
 
@@ -19,7 +19,7 @@ def recycled_materials(
     owned_traps: Mapping[T, int],
     schematics: Mapping[T, Schematic],
 ) -> Counter[str]:
-    """Materials returned by recycling every owned trap (100% return)."""
+    """Materials returned by recycling traps (100% return)."""
     returned: Counter[str] = Counter()
     for trap, count in owned_traps.items():
         if count < 0:
@@ -29,9 +29,7 @@ def recycled_materials(
     return returned
 
 
-def pooled_materials(
-    stock: Mapping[str, int], recycled: Mapping[str, int]
-) -> dict[str, int]:
+def pooled_materials(stock: Mapping[str, int], recycled: Mapping[str, int]) -> dict[str, int]:
     pooled = dict(stock)
     for material, amount in recycled.items():
         pooled[material] = pooled.get(material, 0) + amount
@@ -43,7 +41,6 @@ def inventory_slots(
     traps: Mapping[T, int],
     limits: StackLimits,
 ) -> int:
-    return (
-        sum(slots_needed(n, limits.material) for n in materials.values())
-        + sum(slots_needed(n, limits.trap) for n in traps.values())
+    return sum(slots_needed(n, limits.material) for n in materials.values()) + sum(
+        slots_needed(n, limits.trap) for n in traps.values()
     )

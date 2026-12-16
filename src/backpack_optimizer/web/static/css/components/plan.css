@@ -1,0 +1,26 @@
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 12px; }
+.stat { padding: 8px 12px; background: var(--field); border: 1px solid var(--line); border-left: 4px solid var(--line); }
+.stat .k { font: 600 11px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.stat .v { font: 700 36px/1 var(--head); font-variant-numeric: tabular-nums; }
+.stat.freed { border-left-color: var(--gold); }
+.stat.freed .v { color: var(--gold); }
+
+.step-title { display: flex; align-items: center; gap: 10px; margin: 16px 0 2px; font: 700 20px/1.1 var(--head); letter-spacing: .09em; text-transform: uppercase; }
+.badge { display: inline-grid; place-items: center; width: 26px; height: 22px; color: #241c05; background: var(--gold); border-radius: 2px; font: 700 15px var(--head); }
+
+.out-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 5px 0; border-bottom: 1px solid #ffffff0f; }
+.out-row .name { margin-bottom: 3px; }
+.out-row .alt { margin-bottom: 3px; font-size: 12px; color: var(--gold); line-height: 1.2; }
+.out-row .qty { font: 700 24px/1 var(--head); text-align: right; font-variant-numeric: tabular-nums; }
+.out-row .sub { font-size: 12px; color: var(--muted); text-align: right; }
+.tgroup { display: flex; align-items: center; gap: 5px; }
+.slash { color: var(--muted); font: 500 22px/1 var(--head); }
+
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px 12px; margin-top: 6px; }
+.chip { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.chip > div { min-width: 0; }
+.chip .n { font: 700 18px/1 var(--head); font-variant-numeric: tabular-nums; }
+.chip .l { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub-label { margin: 10px 0 0; font: 600 12px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+.warn { margin-top: 10px; padding: 8px 12px; color: var(--gold); background: #e9c46a14; border-left: 4px solid var(--gold); font-size: 13px; }
