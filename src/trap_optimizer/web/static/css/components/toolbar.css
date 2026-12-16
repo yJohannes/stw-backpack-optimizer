@@ -17,3 +17,10 @@ body.busy .dot { background: var(--gold); animation: pulse .7s infinite alternat
 #search:focus { outline: none; border-color: var(--accent); }
 .toggle { flex: none; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; user-select: none; }
 .toggle input { accent-color: var(--gold); }
+
+.icon-btn {
+  flex: none; width: 26px; height: 26px; padding: 0; cursor: pointer;
+  color: var(--accent); background: var(--panel-1); border: 1px solid var(--line); border-radius: 50%;
+  font: 700 14px/1 var(--head);
+}
+.icon-btn:hover { background: var(--panel-2); }

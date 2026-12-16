@@ -11,7 +11,12 @@ body {
   min-height: 44px; padding: 0 14px;
   background: #0f2238cc; border-bottom: 1px solid var(--line);
 }
-.brand { flex: none; font: 600 18px/1 var(--head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.brand {
+  flex: none; display: flex; align-items: center; gap: 9px; white-space: nowrap;
+  font: 600 17px/1 var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.brand svg { width: 15px; height: 15px; fill: var(--gold); flex: none; }
+.brand .sep { width: 1px; height: 16px; background: var(--line); }
 .brand b { color: var(--gold); font-weight: 700; }
 .bar-actions { flex: none; display: flex; gap: 6px; }
 
@@ -39,6 +44,7 @@ body {
 /* ---------- mobile: one scrolling page ---------- */
 @media (max-width: 860px) {
   body { display: block; height: auto; min-height: 100dvh; overflow: visible; }
+  .brand { font-size: 15px; }
   .bar { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
   .bar-actions { margin-left: auto; }
   .tabs { order: 3; flex: 1 1 100%; }

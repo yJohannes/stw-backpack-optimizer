@@ -3,6 +3,7 @@ import { setCatalog } from "./catalog.js";
 import { createInputs } from "./components/inputs.js";
 import { renderMessage } from "./components/plan.js";
 import { createTabs } from "./components/tabs.js";
+import { createTips } from "./components/tips.js";
 import { $ } from "./lib/dom.js";
 import { createPlanController } from "./plan-controller.js";
 import {
@@ -54,6 +55,8 @@ async function init() {
   $("#copy").addEventListener("click", plan.copy);
   $("#search").addEventListener("input", (e) => inputs.setQuery(e.target.value));
   $("#owned").addEventListener("change", (e) => inputs.setOwnedOnly(e.target.checked));
+
+  createTips({ box: $("#tips"), closeButton: $("#tips-close"), toggleButton: $("#tips-toggle") });
 
   syncAll();
 }

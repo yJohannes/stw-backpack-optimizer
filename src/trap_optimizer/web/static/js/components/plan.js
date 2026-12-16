@@ -61,8 +61,19 @@ export function renderPlan(host, data) {
     stat("Slots now", data.slots_before),
     stat("After", data.slots_after),
     stat("Freed", data.slots_freed, "freed"))];
+
+  if (!data.optimal) {
+    nodes.push(el("div", { class: "warn" },
+      "Time limit reached. This plan is good but might not be the best possible."));
+  }
+
   if (data.slots_freed === 0) {
     nodes.push(el("div", { class: "note" }, "This inventory is already as compact as it gets."));
+  }
+
+  const pool = Object.entries(data.pool).filter(([, n]) => n > 0);
+  if (pool.length) {
+    nodes.push(el("div", { class: "sub-label" }, "Total materials · all traps recycled"), chips(pool));
   }
 
   let step = 1;

@@ -22,3 +22,5 @@
 .chip .n { font: 700 18px/1 var(--head); font-variant-numeric: tabular-nums; }
 .chip .l { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sub-label { margin: 10px 0 0; font: 600 12px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+.warn { margin-top: 10px; padding: 8px 12px; color: var(--gold); background: #e9c46a14; border-left: 4px solid var(--gold); font-size: 13px; }
