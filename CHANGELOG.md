@@ -4,13 +4,18 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
 
-## [1.1.0]
+## [1.1.1] - 2026-12-16
+
+### Fixed
+- Missing `js/lib` frontend modules (`dom.js`, `format.js`) that were excluded by
+  `.gitignore`, which left the app blank on a fresh checkout and on GitHub Pages.
+
+## [1.1.0] - 2026-12-16 [YANKED]
 
 ### Added with GitHub Pages deployment; the solver runs in the browser via Pyodide
 
-## [1.0.0] - 2026-12-16
+## [1.0.0] - 2026-12-16 [YANKED]
 
 First stable release.
 
