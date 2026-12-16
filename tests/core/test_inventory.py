@@ -20,7 +20,7 @@ def test_slots_needed_rejects_negative():
 
 
 def test_recycle_sums_across_trap_types(schematics):
-    r = recycled_materials({"wall_dart": 1, "broadside": 2}, schematics)
+    r = recycled_materials({"wall_darts": 1, "broadside": 2}, schematics)
     assert r["planks"] == 7 + 14
     assert r["oxidized_mineral_powder"] == 4
     assert r["carved_twine"] == 2

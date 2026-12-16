@@ -16,9 +16,9 @@ from trap_optimizer.services.planner import PlanInputError, compute_plan
             },
             {"broadside": 20},
         ),
-        ({}, {"wall_dart": 200}),
+        ({}, {"wall_darts": 200}),
         ({"planks": 5000}, {}),
-        ({"rough_ore": 2500, "quartz": 900}, {"tar_pit": 37, "sound_wall": 91}),
+        ({"rough_ore": 2500, "quartz_crystal": 900}, {"tar_pit": 37, "sound_wall": 91}),
     ],
 )
 def test_plan_invariants(catalog, stock, owned):
@@ -77,7 +77,7 @@ def test_alternatives_listed_for_identical_recipes(catalog):
         ({"nope": 1}, {}),
         ({}, {"nope": 1}),
         ({"planks": -1}, {}),
-        ({}, {"wall_dart": 10**9}),
+        ({}, {"wall_darts": 10**9}),
     ],
 )
 def test_rejects_bad_input(catalog, stock, owned):
