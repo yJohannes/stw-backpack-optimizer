@@ -7,9 +7,10 @@ body {
 
 /* ---------- top bar ---------- */
 .bar {
+  position: relative; z-index: 20;
   display: flex; align-items: center; gap: 14px;
   min-height: 44px; padding: 0 14px;
-  background: #0f2238cc; border-bottom: 1px solid var(--line);
+  background: #0f2238; border-bottom: 1px solid var(--line);
 }
 .brand {
   flex: none; display: flex; align-items: center; gap: 9px; white-space: nowrap;
@@ -52,4 +53,8 @@ body {
   .panel { margin-bottom: 10px; }
   .scroll { overflow: visible; padding: 0 10px 12px; }
   .jump { display: block; }
+
+  .bar { position: sticky; top: 0; }
+  .cols { position: static; }
+  html { scroll-padding-top: 96px; }   /* "Plan ↓" jump doesn't land under the bar */
 }
