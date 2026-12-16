@@ -14,6 +14,7 @@ from .routes import router
 
 MAX_CONCURRENT_SOLVES = 2
 
+
 def create_app(catalog: Catalog | None = None) -> FastAPI:
     app = FastAPI(title="STW Crafting Optimizer", version=__version__)
     app.state.catalog = catalog or load_catalog(CATALOG_PATH)
@@ -24,5 +25,9 @@ def create_app(catalog: Catalog | None = None) -> FastAPI:
     def index() -> FileResponse:
         return FileResponse(WEB_DIR / "index.html")
 
-    app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
+    app.mount(
+        "/static",
+        StaticFiles(directory=WEB_DIR / "static"),
+        name="static"
+    )
     return app
