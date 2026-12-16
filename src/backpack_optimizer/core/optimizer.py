@@ -1,3 +1,5 @@
+"""ILP model for minimizing inventory slots. Derivation: docs/math.md."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
