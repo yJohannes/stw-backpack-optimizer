@@ -15,7 +15,7 @@ function attachImage(host, kind, id) {
 export function tile(kind, item, category, size) {
   const cls = kind === "traps" ? category : "material";
   const t = el("div", { class: `tile ${cls}`, "data-initials": initials(item.name), title: item.name });
-  if (size) t.style.setProperty("--s", `${size}px`);
+  if (size) t.style.setProperty("--s", `calc(${size}px * var(--scale, 1))`);
   attachImage(t, kind, item.id);
   return t;
 }
@@ -23,7 +23,7 @@ export function tile(kind, item, category, size) {
 /** Small inline material icon. */
 export function icon(material, size) {
   const s = el("span", { class: "ico", "data-initials": initials(material.name) });
-  s.style.setProperty("--s", `${size}px`);
+  s.style.setProperty("--s", `calc(${size}px * var(--scale, 1))`);
   attachImage(s, "materials", material.id);
   return s;
 }

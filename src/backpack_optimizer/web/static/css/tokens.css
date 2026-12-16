@@ -19,5 +19,5 @@
 }
 
 @media (max-width: 860px) {
-  :root { --tile: 52px; }
+  :root { --tile: 40px; --scale: .75; }
 }
